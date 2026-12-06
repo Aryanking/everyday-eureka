@@ -2,7 +2,7 @@
    Pure logic (scoring, recommendation) is below CONTENT and is exported for tests. */
 
 const CONTENT = {
-  version: "sets-A-B-C v9",
+  version: "sets-A-B-C v10",
   rules: {
     // true: a hint OR opening supporting material during an attempt makes it Guided practice (recommended rule).
     // false: only hints do (the Milestone 1 wording).
@@ -76,7 +76,7 @@ const CONTENT = {
     answers: { e1: { cat: "functional", reason: 1 }, e2: { cat: "functional", reason: 0 } },
     hints: { e1: false, e2: false },
     reviewed: false,
-    whatThisShows: "You chose Functional, but the reason you picked describes a limit on the system's response time. These two answers disagree. A functional requirement names something the system does; a limit on response time is system performance (Week 1, slides 6 and 13).",
+    whatThisShows: "For Example 1, your reason was correct. The category should be system performance because the statement limits response time. You chose Functional. A functional requirement names something the system does. A limit on response time is system performance (Week 1, slides 6 and 13).",
     recommendationWhy: "It addresses the category for Example 1, which was not met."
   }
 };
@@ -157,6 +157,15 @@ function bannerText(f, set) {
     ? `You chose ${f.yourAnswer}. The statement is ${f.correct}.`
     : `Your reason said ${q(f.distractor)} The statement says ${q(ex.text)}`;
   return `${f.label} not met. ${evidence}`;
+}
+
+// One sentence saying what help a check used. Covers: none, one hint, both hints, review material, hints and review material.
+function supportSentence(hints, reviewed) {
+  const used = Object.keys(hints || {}).filter(k => hints[k]).map(k => k.slice(1));
+  const h = used.length === 0 ? "" : (used.length === 1 ? "a hint on Example " + used[0] : "hints on Examples " + used.join(" and "));
+  if (!h && !reviewed) return "You answered without hints or review material.";
+  const what = h && reviewed ? "used " + h + " and opened the review material" : (h ? "used " + h : "opened the review material during this check");
+  return "You " + what + ", so this check counts as guided practice.";
 }
 
 function headline(res) {
@@ -251,6 +260,7 @@ function render(focusId) {
   let el = focusId ? document.getElementById(focusId) : null;
   if (!el) el = app.querySelector("h1");
   if (el) { el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); if (focusId) el.scrollIntoView({ block: "start" }); }
+  if (state.screen === "preparedMap" && inProgress()) state.attempt.reviewed = true;
   document.querySelectorAll("header nav a").forEach(a => { const on = (a.dataset.nav === "goals") === (state.screen === "goals" || state.screen === "start"); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   try { if (!history.state || history.state.screen !== state.screen) history[history.state ? "pushState" : "replaceState"]({ screen: state.screen }, ""); } catch (e) {}
   save();
@@ -275,13 +285,21 @@ function shell(stage, personal, wide) {
 // Where you are in the app: Goals > course > this goal > this screen
 const crumb = (here) => `<nav class="crumb" aria-label="Where you are"><a href="#" data-nav="goals">My projects</a><span aria-hidden="true">›</span><span>${esc(CONTENT.goal.course)}</span><span aria-hidden="true">›</span><a href="#" data-nav="map">Requirement types</a>${here ? `<span aria-hidden="true">›</span><strong>${here}</strong>` : ""}</nav>${steps(here === "Learning check" ? 1 : (here === "Result" ? 2 : (state.returned ? 3 : 0)))}`;
 const courseTag = "";
-const steps = (now) => `<ol class="steps" aria-label="Steps for this goal">${["Check", "Result", "Review", "Check again"].map((t, i) => `<li class="${i + 1 === now ? "now" : (i + 1 < now ? "done" : "")}"${i + 1 === now ? ' aria-current="step"' : ""}><span>${i + 1}</span>${t}</li>`).join("")}</ol>`;
+const steps = (now) => {
+  const go = now === 3 ? (inProgress() ? "resume" : (unusedSets().length ? "start" : "")) : "";
+  return `<ol class="steps" aria-label="Steps for this goal">${["Check", "Result", "Review", "Check again"].map((t, i) => {
+    const inner = `<span>${i + 1}</span>${t}`;
+    return `<li class="${i + 1 === now ? "now" : (i + 1 < now ? "done" : "")}${i === 3 && go ? " go" : ""}"${i + 1 === now ? ' aria-current="step"' : ""}>${i === 3 && go ? `<button class="steplink" data-act="${go}">${inner}</button>` : inner}</li>`;
+  }).join("")}</ol>`;
+};
 
 // The app's own home: the student's goals. Only the first is live in this prototype.
 function viewGoals() {
   const mine = state.last && state.last.result;
   const r = mine || preparedAttempt().result;       // before the first check of this session, the goal shows its earlier result
-  const st = inProgress() ? "Check in progress" : `Last check: ${r.metCount} of 4 criteria met`;
+  const st = inProgress() ? "Check in progress"
+    : (mine && mine.metCount === 4 ? (mine.support ? "Last check: all four answers correct, guided practice" : "Completed · All four answers correct on the last check")
+    : `Last check: ${r.metCount} of 4 criteria met`);
   return shell(`
   <div class="apphead"><h1 class="apptitle">My projects</h1><button class="newproj" disabled>+ New project</button></div>
   <div class="goals">
@@ -422,11 +440,12 @@ function viewMap() {
   let banner = "";
   if (state.returned && state.returned.text) {
     const b = state.returned;
-    const more = unused.length ? " Compare the two examples, then try another check." : " Compare the two examples.";
-    banner = `<div class="banner" role="status" id="review-banner" tabindex="-1"><strong>From your last check:</strong> ${esc(b.text)}${more} <button class="link" data-act="lastResult">Back to the result</button></div>`;
+    const more = " Compare the two examples.";
+    banner = `<div class="banner" role="status" id="review-banner" tabindex="-1"><strong>From your last check:</strong> ${esc(b.text)}${more} <button class="link" data-act="lastResult">Back to the result</button>${checkAction("link") ? " · " + checkAction("link") : ""}</div>`;
   }
   let primary;
   if (ip) primary = `<button class="primary big" data-act="resume">Return to check</button>`;
+  else if (state.last && state.last.result.metCount === 4) primary = `<span class="hero-done"><span class="status">All four answers correct on the last check${state.last.result.support ? ", as guided practice" : ""}.</span><span class="row center-row"><button class="primary" data-nav="goals">Done · My projects</button>${unused.length ? ' <button class="quiet" data-act="start">Optional: try another check</button>' : ''}</span>${unused.length ? "" : '<span class="status small">You have used both example sets for this goal.</span>'}</span>`;
   else if (state.last && unused.length) primary = `<button class="primary big" data-act="start">Try another check</button>`;
   else if (!state.last) primary = `<button class="primary big" data-act="start">Start learning check</button>`;
   else primary = `<span class="status">No unused examples remain for this goal.</span>`;
@@ -512,15 +531,15 @@ function resultView(att, opts) {
     const ex = set.examples.find(e => e.id === c.exId);
     if (prepared && c.id === r.unmet[0].id) return CONTENT.prepared.whatThisShows.replace("The student's", "Your");
     const tail = withReview ? " " + reviewSentence(reviewTarget(c)) : "";
-    if (c.kind === "reason") return `${who} reason says: ${q(c.distractor)} The statement says: ${q(ex.text)}${tail}`;
-    return `You chose ${c.yourAnswer}. Read the statement again: ${q(ex.text)}${tail}`;
+    if (c.kind === "reason") return `For Example ${c.example}, the reason is the answer to change. ${who} reason says: ${q(c.distractor)} The statement says: ${q(ex.text)}${tail}`;
+    return `For Example ${c.example}, the category is the answer to change. You chose ${c.yourAnswer}. Read the statement again: ${q(ex.text)}${tail}`;
   };
   const first = r.unmet[0];
   const firstSentence = t => { const k = t.search(/[.!?]"?\s/); return k < 0 ? t : t.slice(0, k + 1) + (t[k + 1] === '"' ? '"' : ""); };
   let next = "";
   if (rec.kind === "review") {
     const why = first ? showText(first, false) : rec.text;
-    const lead = first && prepared ? firstSentence(why) : why;
+    const lead = first && prepared ? (() => { const a = firstSentence(why); const b = firstSentence(why.slice(a.length).trim()); return a + " " + b; })() : why;
     const rest = first && prepared ? why.slice(lead.length).trim() : "";
     next = `<div class="gap-card">
       ${first ? `<p class="eyebrow gap-eyebrow"><span class="chip gap"><span aria-hidden="true">!</span> Not met</span> ${esc(first.label)}</p>` : ""}
@@ -535,19 +554,26 @@ function resultView(att, opts) {
   } else if (rec.kind === "exhausted") {
     next = `<div class="gap-card"><p class="gap-why">${esc(rec.text)}</p></div>`;
   }
-  const others = prepared ? `<p class="row center-row"><button class="quiet" data-act="map">Back to goal</button></p>` : `<p class="row center-row">${rec.kind === "retry" ? "" : retryButton()} <button class="quiet" data-act="backToMap">Back to goal</button></p>`;
+  const allRight = !prepared && r.metCount === 4;
+  const left = unusedSets().length > 0;
+  const others = allRight
+    ? `<p class="row center-row"><button class="primary" data-nav="goals">Done · My projects</button>${left ? ` <button class="quiet" data-act="start">Optional: try another check${r.support ? " without hints" : ""}</button>` : ""}</p>
+       <p class="center small status stop-note">${left ? (r.support ? "You can stop here. A check without hints or review material would show this without help." : "You can stop here. No further practice is needed for this result.") : "You can stop here. You have used both example sets for this goal."}</p>`
+    : prepared ? `<p class="row center-row"><button class="quiet" data-act="map">Back to goal</button></p>` : `<p class="row center-row">${rec.kind === "retry" ? "" : retryButton()} <button class="quiet" data-act="backToMap">Back to goal</button></p>`;
   const supportNote = (!r.anyHint && r.reviewed) ? `<p class="small">No hints does not mean without support. This attempt used the review material.</p>` : "";
   return shell(`
   ${crumb("Result")}
   <div class="hero result-hero">
     ${scoreBar(r)}
-    <h1>${esc(headline(r))}</h1>
+    <h1>${esc(allRight ? "All four answers are correct." : headline(r))}</h1>
     <p><span class="chip big ${statusClass(r.status)}">${esc(r.status)}</span></p>
+    ${allRight ? `<p class="support-line">${esc(supportSentence(att.hints, r.reviewed))}</p>` : ""}
   </div>
-  ${next}
-  ${others}
-  <details class="more answers-more"><summary>See your four answers</summary>
-    <div class="answers">${cards}</div>
+  ${allRight ? "" : next}
+  ${allRight ? "" : others}
+  ${allRight ? `<p class="eyebrow answers-label">Your four answers</p><div class="answers shown">${cards}</div>${others}` : ""}
+  <details class="more answers-more"><summary>${allRight ? "About this result" : "See your four answers"}</summary>
+    ${allRight ? "" : `<div class="answers">${cards}</div>`}
     <p class="status small">Hints used: ${hintsText(att.hints)}. Reviewed supporting material during this attempt: ${r.reviewed ? "yes" : "no"}.</p>
     ${supportNote}
     <p class="source">${esc(CONTENT.source)}</p>
@@ -555,10 +581,17 @@ function resultView(att, opts) {
   </details>`, !prepared);
 }
 
+// From a review: start a check, or go back to the one in progress. Never both, and nothing to press when no examples are left.
+function checkAction(cls) {
+  if (inProgress()) return `<button class="${cls}" data-act="resume">Resume check</button>`;
+  if (unusedSets().length) return `<button class="${cls}" data-act="start">${state.last ? "Start another check" : "Start learning check"}</button>`;
+  return "";
+}
+
 function retryButton(primary) {
   const unused = unusedSets();
   if (unused.length) return `<button class="${primary ? "primary" : ""}" data-act="start">Try another check</button>`;
-  return `<button disabled aria-disabled="true">Try another check</button> <span class="status small">No unused examples for this goal. Review the concepts or return to the map.</span>`;
+  return `<span class="status small">You have used both example sets for this goal.</span>`;
 }
 
 function viewResult() { return resultView(state.last, { prepared: false }); }
@@ -576,10 +609,11 @@ function viewPreparedMap() {
   const cmp = pr.openCompare || CONTENT.concepts[sel].defaultCompare;
   return shell(`
   ${steps(3)}
-  <div class="banner" role="status" id="review-banner" tabindex="-1"><strong>From your last check:</strong> Example 1 category not met. You chose Functional, but your reason described a limit on response time. <button class="link" data-act="prepared">Back to the result</button></div>
+  <div class="banner" role="status" id="review-banner" tabindex="-1"><strong>From your last check:</strong> For Example 1, your reason was correct. The category should be system performance because the statement limits response time. You chose Functional. <button class="link" data-act="prepared">Back to the result</button></div>
   <h1 class="center small-h1">${esc(CONTENT.compares[cmp].name)}</h1>
   ${treeBlock(sel, cmp, false, "", pr.focus || null, "Your")}
-  <p class="center"><button class="quiet" data-act="map">Back to goal</button></p>`, false, true);
+  <p class="row center-row review-actions">${checkAction("primary") || '<span class="status">You have used both example sets for this goal.</span>'} <button class="quiet" data-act="map">Back to goal</button></p>
+  ${inProgress() ? '<p class="center small status">Opening this review during a check counts as help on that check.</p>' : ""}`, false, true);
 }
 
 /* ---------- actions ---------- */
@@ -658,11 +692,13 @@ function selectionFor(target) {
 
 function goReview(target, fromPrepared) {
   const sel = selectionFor(target);
+  if (inProgress()) state.attempt.reviewed = true;   // review material opened during a check is help on that check
   if (fromPrepared) {
     state.preparedReview = { target, selected: sel.selected, openCompare: sel.openCompare, focus: sel.focus };
     state.screen = "preparedMap"; render("review-banner"); return;
   }
   state.selected = sel.selected; state.openCompare = sel.openCompare; state.reviewFocus = sel.focus; state.panelOpen = true;
+  if (inProgress()) state.reviewOpen = true;
   const r = state.last && state.last.result;
   // the banner describes the criterion this review came from, not always the first unmet one
   const f = r && (r.criteria.find(c => c.id === target.crit && !c.met) || r.unmet[0]);
@@ -735,7 +771,7 @@ if (typeof document !== "undefined") {
   render();
 }
 
-if (typeof module !== "undefined") module.exports = { CONTENT, score, recommendation, headline, reviewTarget, pairKey, targetName, reviewSentence,
+if (typeof module !== "undefined") module.exports = { CONTENT, score, recommendation, headline, supportSentence, reviewTarget, pairKey, targetName, reviewSentence,
   markConditions, bannerText, selectionFor,
   // view-level access for tests: rendering is string-only, so it runs without a browser
   __test: { getState: () => state, setState: s => { state = Object.assign(defaultState(), s); }, defaultState,

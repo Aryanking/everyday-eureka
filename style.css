@@ -346,3 +346,27 @@ fieldset.choices label{border-color:#8f9aa9}
 .answers-more{text-align:left}
 .result-hero h1{font-size:1.4rem}
 .steps{margin-bottom:8px}.cmap.live{height:240px}.map-sub{display:none}
+/* during a check the comparisons are closed, so their "vs" marks are not shown as if they were buttons */
+.cmap .edge.off{display:none}
+
+/* Milestone 3: a finished check states the outcome, shows the answers, and ends on Done */
+.support-line{margin:10px auto 0;max-width:520px;color:var(--ink);font-size:.95rem}
+.result-hero + .answers-more{margin-top:18px}
+.hero-done{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hero-done .center-row{margin-top:8px}
+.review-actions{margin-top:14px}
+.steps li.go{padding:0}
+.steps .steplink{all:unset;display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:99px;border:1px solid var(--primary);color:var(--primary);cursor:pointer;font:inherit}
+.steps .steplink:hover{background:var(--primary-soft)}
+.steps .steplink:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.steps .steplink span{background:var(--primary);color:#fff}
+.banner button.link{white-space:nowrap}
+.answers-label{max-width:640px;margin:16px auto 6px;text-align:left}
+.answers.shown{max-width:640px;margin:0 auto}
+.answers.shown + .center-row{margin-top:16px}
+.support-line{max-width:640px;margin-top:8px}
+.answers.shown .crit-answer{line-height:1.35}
+.answers.shown .answer-card{padding-top:12px;padding-bottom:10px}
+.answers.shown .quote{margin:6px 0 8px}
+.answers-label{margin-top:12px}
+.stop-note{margin-top:8px}
