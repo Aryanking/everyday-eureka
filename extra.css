@@ -1,0 +1,242 @@
+.setup{max-width:760px;margin:0 auto;text-align:left}
+.setup h1{font-size:1.5rem;margin:6px 0 4px;letter-spacing:0}
+.setup .lead{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.field{margin:0 0 18px}
+.field label,.lab{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.inp{background:#fff;border:1.5px solid #b9c2ce;border-radius:10px;padding:11px 14px;font-size:1rem}
+.drop{border:2px dashed #aeb8c6;border-radius:14px;padding:16px;text-align:center;color:var(--muted);font-size:.9rem;background:#f3f6fa}
+.files{display:grid;gap:8px;margin-top:10px}
+.file{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
+.file b{font-family:var(--serif);font-weight:400;font-size:1rem}.file span{font-size:.76rem;color:var(--muted);font-family:system-ui,sans-serif}
+.actions{display:flex;gap:12px;align-items:center;margin-top:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sheet.pad{padding:14px 18px}
+.sheet h2.g{font-family:var(--serif);font-weight:400;font-size:1.4rem;margin:0}
+.src{display:inline-block;font-family:system-ui,sans-serif;font-size:.7rem;font-weight:600;color:var(--primary);background:var(--primary-soft);border-radius:99px;padding:2px 9px;margin-left:6px;white-space:nowrap}
+.sheet ul{margin:6px 0 0;padding-left:18px}.sheet li{margin:4px 0;font-size:.98rem}
+.ask{background:#fff8e6;border:1px solid #ecd9a3;border-radius:12px;padding:12px 16px;margin-top:14px;font-size:.92rem}
+.ask .row{margin-top:8px;display:flex;gap:8px}
+.ask button{padding:7px 14px;font-size:.85rem}
+.editlink{float:right;font-family:system-ui,sans-serif;font-size:.8rem;color:var(--primary);font-weight:600}
+.setup.wide{max-width:900px}
+.kind{display:inline-block;font-family:system-ui,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.04em;color:#5b4a00;background:#fff3c4;border-radius:99px;padding:2px 10px;margin-right:6px}
+.pick{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 10px}
+.pick .gt{font-family:var(--serif);font-size:1.12rem;margin:4px 0 2px}
+.pick .meta{font-size:.78rem;color:var(--muted);font-family:system-ui,sans-serif}
+.rowline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.92rem}
+.rowline:last-child{border-bottom:0}
+.rowline .acts{display:flex;gap:14px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.rowline .acts a{color:var(--primary);text-decoration:none}.rowline .acts a.del{color:#a33}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.okmark{color:#0b6b3a;font-weight:700}.bad{color:#a33;font-weight:700}
+.note2{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.hist{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.hist th{text-align:left;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1.5px solid var(--line)}
+.hist td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}.hist tr:last-child td{border-bottom:0}
+.hist a{color:var(--primary);font-weight:600;text-decoration:none}
+.gapchip{display:inline-block;font-size:.72rem;font-weight:700;color:#8a4b00;background:#ffe9c7;border:1px solid #f1c27d;border-radius:99px;padding:2px 9px}
+.clear{display:inline-block;font-size:.72rem;font-weight:700;color:#0b6b3a;background:#dff3e6;border-radius:99px;padding:2px 9px}
+.signin{max-width:420px;margin:60px auto 0;text-align:left}
+.slidepage{font-family:var(--serif);padding:26px 30px;min-height:230px}
+.slidepage h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:0 0 14px}
+.editlink{cursor:pointer}
+a.btn{display:inline-block;text-decoration:none}
+a.newproj{display:inline-block;text-decoration:none;border:1.5px solid #b9c2ce;border-radius:10px;color:var(--ink);font-weight:600;background:#fff}
+.pressed{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important}
+.projlink{color:inherit;text-decoration:none}.projlink:hover{text-decoration:underline}
+a.link{color:var(--primary);font-weight:600;text-decoration:none;font-size:inherit}a.link.quiet{color:var(--muted)}
+
+/* ---- Element roles: one look for each kind of element ---- */
+/* Button: does something. Always has a fill or a border. */
+button.quiet{border:1.5px solid #c5ccd6;background:transparent;color:var(--ink)}
+button.quiet:hover{border-color:var(--primary);color:var(--primary);background:transparent}
+/* Link: goes somewhere. Always blue and underlined. Never a pill. */
+button.link,button.link.quiet,a.link,a.link.quiet,.acts a,.editlink,.hist a,a.src,.src{border:none;background:none;border-radius:0;padding:0;color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
+.src{margin-left:8px;font-size:.78rem;display:inline}
+.acts a.del,a.del{color:#a32626;text-decoration:underline;text-underline-offset:3px}
+.crumb a:hover{text-decoration:underline}
+/* Type tag: says what kind of thing this is. Square, outlined, grey. Not clickable. */
+.kind,.tag{display:inline-block;background:none;border:1px solid #8a95a5;border-radius:4px;color:#3d4756;font-weight:600;font-size:.7rem;letter-spacing:.02em;padding:1px 7px;margin:0 6px 4px 0;text-transform:none}
+/* Status: a state that changes. Rounded pill with a mark and a colour. */
+.gapchip::before{content:"!";display:inline-block;margin-right:5px;font-weight:800}
+.clear::before{content:"\2713";display:inline-block;margin-right:5px;font-weight:800}
+.errchip{display:inline-block;font-size:.72rem;font-weight:700;color:#8f1d1d;background:#fde4e4;border:1px solid #f0b4b4;border-radius:99px;padding:2px 9px}
+.errchip::before{content:"!";margin-right:5px;font-weight:800}
+.statechip{display:inline-block;font-size:.72rem;font-weight:700;color:#3d4756;background:#e6eaf0;border-radius:99px;padding:2px 9px}
+.goal.live .goal-state{color:var(--ink)}
+/* A chosen option is not a primary button. */
+.pressed{background:var(--primary-soft)!important;color:var(--primary)!important;border-color:var(--primary)!important;box-shadow:none!important}
+.pressed::before{content:"\2713\00a0"}
+.rowline .acts a{text-decoration:underline;text-underline-offset:3px}
+.rowline .acts a.del{color:#a32626}
+.goal.other .goal-state{display:inline-block;align-self:flex-start;font-size:.72rem;font-weight:700;color:#3d4756;background:#e6eaf0;border-radius:99px;padding:2px 9px}
+
+/* Side bar: a tree. An arrow opens or closes a level; a name goes to that place. */
+header nav details.tree{display:block}
+header nav summary{display:flex;align-items:center;list-style:none;cursor:pointer;border-radius:10px;color:#aeb9c9}
+header nav summary::-webkit-details-marker{display:none}
+header nav summary::before{content:"";flex:none;width:0;height:0;margin:0 2px 0 8px;border-left:6px solid #8d99ab;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;transition:transform .12s}
+header nav details[open]>summary::before{transform:rotate(90deg)}
+header nav summary:hover::before{border-left-color:#fff}
+header nav summary a,header nav summary span{flex:1;padding:8px 10px 8px 6px;margin:0;font-size:.88rem;font-weight:600;color:#aeb9c9;text-decoration:none;border-radius:8px}
+header nav details.sub{margin-left:12px}
+header nav details.sub summary a,header nav details.sub summary span{font-size:.8rem;letter-spacing:.01em}
+header nav .navgoal{display:block;margin:0 0 2px 30px;padding:6px 10px;border-left:2px solid #3a4658;border-radius:0 8px 8px 0;font-family:var(--serif);font-weight:400;font-size:.88rem;color:#aeb9c9;text-decoration:none}
+header nav .navgoal.off,header nav span.navproj{color:#7c8898}
+header nav a:hover{background:#222d3e;color:#fff}
+header nav a[aria-current]{background:#2a364a;color:#fff}
+header nav details:not([open])>.navgoal{display:none}
+header nav details.sub{margin:0 0 0 12px}
+
+/* Calm lists: one visible action for each row; the rest are in a menu */
+.sechead{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+.sechead .lab{margin:0}.sechead h1{margin:6px 0 0}
+button.small{padding:6px 13px;font-size:.8rem;border-radius:9px;white-space:nowrap}
+.grow{display:flex;align-items:center;gap:10px;padding:14px 12px 14px 16px;border-bottom:1px solid var(--line)}
+.grow:last-child{border-bottom:0}
+.grow.slim{padding-top:9px;padding-bottom:9px}
+.grow .main{flex:1;min-width:0}
+.grow .gt{font-family:var(--serif);font-size:1.08rem;margin:0 0 6px}
+.grow .sub2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.78rem;color:var(--muted)}
+.grow .sub2 .kind{margin:0}
+.grow .fn{font-size:.93rem}.grow .fm{font-size:.76rem;color:var(--muted);margin-left:10px}
+.grow .errchip{margin-left:10px}
+details.menu{position:relative}
+details.menu>summary{list-style:none;cursor:pointer;width:34px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;color:var(--muted);border:1.5px solid transparent;line-height:1}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu>summary::after{content:none}
+details.menu>summary:hover,details.menu[open]>summary{border-color:#c5ccd6;color:var(--ink);background:#fff}
+details.menu .items{position:absolute;right:0;top:36px;z-index:5;min-width:170px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(20,28,39,.14);padding:6px;display:flex;flex-direction:column}
+details.menu .items a,details.menu .items a.del{padding:8px 10px;border-radius:7px;font-size:.86rem;color:var(--ink);text-decoration:none;font-weight:500;cursor:pointer}
+details.menu .items a:hover{background:#eef1f6}
+details.menu .items a.del{color:#a32626}
+header nav .navgoal{margin-left:22px;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box.free{overflow:visible}
+.fm{font-size:.76rem;color:var(--muted)}
+.hist tbody tr:hover{background:#f5f7fa}
+
+/* Goal screen with a review open */
+.g3-host{overflow:hidden}
+.stage:has(.workspace.split) #review-heading{text-align:left}
+.workspace.split{align-items:start}
+.workspace.split .cmap.live{height:300px;min-height:0;margin-top:8px}
+.drawer .compare .ex .quote{background:#fff;border:1px solid #d5dbe3;border-radius:4px;padding:10px 12px;font-weight:400;font-size:1rem;line-height:1.45}
+.panel .panel-go{margin:16px 0 0}
+.panel .panel-go button{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+
+/* A place to add files: a button, not only a caption */
+.drop.big{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 16px}
+.drop.big span{font-size:.9rem;color:var(--ink)}.drop.big small{font-size:.76rem;color:var(--muted)}
+.inp.ph{color:#8a95a5;font-style:normal}
+.grow .main .kind{margin:0 10px 0 0}
+
+/* Project: rows that exist only after a goal or a file has been added */
+.grow.later{display:none}
+#after:target~.box .grow.later{display:flex}
+@media (max-width:900px){header nav details.sub{display:none}}
+
+/* Map: boxes stay inside the map area; goal panel carries a dark line on its left edge */
+.cmap.live{height:290px}
+.workspace.split .cmap.live{height:300px}
+.goal .sheet,.sheet.goal-sheet,.sheet.goalmark{border-left:4px solid #1b2230}
+
+/* My projects: the goal panel of a project that opens is selectable */
+.goal .sheet.open{cursor:pointer;transition:box-shadow .12s,border-color .12s}
+.goal .sheet.open:hover{border-color:#9aa6b6;border-left-color:#1b2230;box-shadow:0 2px 8px rgba(20,28,39,.12)}
+
+/* My projects: the label says what the panel is, the line under it gives the short name */
+.goal .goal-course{display:block;text-transform:none;letter-spacing:0;font-size:.86rem;color:var(--muted)}
+.goal .goal-course b{display:block;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.68rem;margin-bottom:2px}
+.goal .proj span{white-space:nowrap;margin-left:10px}
+
+/* Quiz: the label above the panel names the item being read */
+.itemlabel{margin:6px 0 6px}
+
+/* Goal screen: when the includes line needs two lines, split it evenly */
+.goal-scope{text-wrap:balance}
+
+/* My projects: one equal row per learning goal; the whole row opens the goal */
+.goal .lgl{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:2px 18px 0}
+.grow2{position:relative;display:block;background:#fff;border:1px solid #d5dbe3;border-left:4px solid #1b2230;border-radius:4px;margin:8px 10px 0;padding:11px 34px 12px 14px;text-align:left;text-decoration:none;color:inherit}
+.grow2:last-child{margin-bottom:12px}
+a.grow2{cursor:pointer;transition:box-shadow .12s,border-color .12s}
+a.grow2:hover{border-color:#9aa6b6;border-left-color:#1b2230;box-shadow:0 2px 8px rgba(20,28,39,.12)}
+a.grow2:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.grow2 .nm{display:block;font-family:var(--serif);font-weight:700;font-size:.8rem;color:var(--muted)}
+.grow2 .st{display:block;font-family:var(--serif);font-size:1rem;line-height:1.3;color:var(--ink);margin:3px 0 8px}
+.grow2 .stat{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:.78rem;font-weight:600;color:var(--ink)}
+.grow2 .segs{display:inline-flex;gap:4px}.grow2 .seg{width:22px;height:8px;border-radius:99px;display:inline-block}
+.grow2 .seg.ok{background:var(--ok)}.grow2 .seg.gap{background:repeating-linear-gradient(135deg,var(--gap-line) 0 4px,var(--gap-soft) 4px 8px);border:1px solid var(--gap)}
+.grow2 .chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:1.3rem;color:#7c8898}
+.grow2.off{padding-right:14px}
+header nav .navgoal[hidden]{display:none!important}
+
+/* Side bar: a long learning goal name wraps instead of being cut off */
+header nav .navgoal{white-space:normal;overflow:visible}
+
+/* Logo: E with a raised 2 */
+header .brand .mark{font-size:.95rem;letter-spacing:0}
+header .brand .mark sup{font-size:.6em;font-weight:800;line-height:1;margin:-0.55em 0 0 1px;vertical-align:baseline;position:relative;top:-0.1em}
+
+/* Guided questions: the hint comes first, and feedback follows each checked answer */
+.hint.lead{margin:0 0 14px}
+.feedback{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;margin:14px 0 0;background:#fff;border:1px solid #d5dbe3;text-align:left}
+.feedback p{margin:1px 0 0;font-size:.95rem;line-height:1.45}
+.feedback.ok{border-color:#9fd3b4;background:#f1faf4}.feedback.no{border-color:#e6c58a;background:#fff8ea}
+.feedback:focus{outline:none}
+.choices input:disabled+.ct{color:var(--ink)}
+.hero .why{margin-top:2px}
+
+/* ---- Audit fixes ---- */
+/* the turn-the-map sentence shows only in the 3D view */
+.map-hint .hint3d{display:none}.workspace:has(.cmap.is3d)+.map-hint .hint3d{display:inline}
+/* 2D / 3D: two real buttons */
+.cmap.live .dimswitch{border:1px solid var(--line)}
+.dimswitch button{border:0;background:none;box-shadow:none;min-height:0;padding:3px 14px;border-radius:99px;font-size:.74rem;font-weight:700;color:var(--muted);cursor:pointer}
+.dimswitch button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(20,28,39,.15)}
+.dimswitch button:focus-visible{outline:3px solid var(--primary);outline-offset:1px}
+/* the review banner sits clear of the 2D / 3D buttons */
+.stage:has(#review-banner) .workspace.split .cmap.live{margin-top:52px}
+/* the "vs" circles stay available beside an open review */
+.workspace.split .cmap.live .edge{display:flex;width:24px;height:24px;font-size:.58rem}
+/* boxes are plain labels while the review is closed during a quiz */
+.cmap .node button:disabled{opacity:1;color:var(--ink);cursor:default;box-shadow:none}
+/* review panel: the type tag and the source each keep to their own line */
+.drawer .compare .ex .small .tag{display:block;width:fit-content;margin:0 0 4px}
+/* results history scrolls sideways inside its own box on a narrow window */
+.histwrap{overflow-x:auto}
+@media (max-width:600px){.setup .two{grid-template-columns:1fr!important}}
+/* side bar keeps its project list until the layout changes at 820 px */
+@media (min-width:821px) and (max-width:900px){header nav details.sub{display:block}}
+/* contrast */
+.inp.ph{color:#5d6878}
+fieldset.choices label{border-color:#7b8696}
+.cmap .edge{border-color:#7b8696}
+.pseg{background:#aab4c2}.pseg.done{background:var(--primary)}.pseg.now{background:var(--primary);opacity:1;height:10px;margin-top:-2px}
+/* guided questions: the correct option and a wrong choice are named in words, not only by colour */
+.anstag{margin-left:auto;flex:none;font-size:.7rem;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.anstag.ok{color:#0b6b3a;background:#dff3e6}.anstag.no{color:#7a4b00;background:#fdf0d2}
+/* skip link, shown when it has keyboard focus */
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:#fff;color:var(--ink);padding:8px 12px;border-radius:8px;font-weight:700}
+.skip:focus{left:8px}
+/* narrow window: smaller boxes so the map does not overlap itself */
+@media (max-width:500px){.cmap .node button{font-size:.74rem;padding:4px 7px}.cmap.live .edge{width:22px;height:22px;font-size:.56rem}.cmap.live .glabel{font-size:.58rem;padding:4px 8px}}
+.histwrap{position:relative}
+@media (max-width:500px){.cmap.live .node button,.workspace.split .cmap.live .node button{font-size:.7rem;padding:4px 6px}}
+
+/* ---- Group C ---- */
+.gn{display:block;font-family:var(--serif);font-weight:700;font-size:.8rem;color:var(--muted);margin:0 0 2px}
+input.inp{display:block;width:100%;box-sizing:border-box;font:inherit;color:var(--ink)}
+input.inp::placeholder{color:#5d6878;opacity:1}
+input.inp:focus-visible{outline:3px solid var(--primary);outline-offset:1px}
+
+/* Narrow map: upright layout with its own height; the review goes below the map until the page is wide enough for both */
+.cmap.live.tall,.workspace.split .cmap.live.tall{height:330px!important;min-height:330px}
+@media (max-width:1100px){.workspace.split{grid-template-columns:1fr}}
+
+/* Second audit */
+[hidden]{display:none!important}
+details.menu .items a.dis,details.menu .items a.dis:hover{opacity:.5;cursor:not-allowed;background:none}
+.rowline .acts button{margin-left:6px}
+/* The upright map uses the compact boxes of the map beside a review, at every page width above a phone */
+@media (min-width:501px){.cmap.live.tall .node button,.workspace.split .cmap.live.tall .node button{font-size:.76rem;padding:5px 9px}.cmap.live.tall .edge,.workspace.split .cmap.live.tall .edge{width:24px;height:24px;font-size:.58rem}.cmap.live.tall .glabel,.workspace.split .cmap.live.tall .glabel{font-size:.62rem;padding:4px 9px}}

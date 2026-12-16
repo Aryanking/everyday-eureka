@@ -2,19 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Everyday Eureka</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
+<a class="skip" href="#app">Skip to content</a>
 <header class="site"><div class="inner">
-  <a class="brand" href="#" data-nav="goals"><span class="mark" aria-hidden="true">EE</span>Everyday Eureka</a>
+  <a class="brand" href="#" data-nav="goals"><span class="mark" aria-hidden="true">E<sup>2</sup></span>Everyday Eureka</a>
   <nav aria-label="Main">
-    <a href="#" data-nav="goals">My projects</a>
-    <a href="#" data-nav="map">Current goal</a>
+    <details open class="tree"><summary><a href="#" data-nav="goals">My projects</a></summary>
+      <details open class="tree sub"><summary><a href="project.html" class="navproj">SFWRTECH 3RQ3</a></summary>
+        <a href="#" data-nav="map" class="navgoal">Requirement types</a>
+        <span class="navgoal off" id="nav-goalb" hidden>Usability requirement</span>
+      </details>
+      <details class="tree sub"><summary><span class="navproj">SFWRTECH 4MA3</span></summary><span class="navgoal off">Vectors</span></details>
+      <details class="tree sub"><summary><span class="navproj">SFWRTECH 4NN3</span></summary><span class="navgoal off">Training a network</span></details>
+    </details>
   </nav>
 </div></header>
-<main id="app" aria-live="polite"></main>
+<main id="app" tabindex="-1"></main>
 <footer class="site">
 </footer>
 <script src="3d-force-graph.min.js"></script>

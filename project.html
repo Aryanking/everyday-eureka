@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SFWRTECH 3RQ3 · Everyday Eureka</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extra.css"></head><body>
+<header class="site"><div class="inner"><a class="brand" href="index.html#home"><span class="mark" aria-hidden="true">E<sup>2</sup></span>Everyday Eureka</a>
+<nav aria-label="Main">
+    <details open class="tree"><summary><a href="index.html#home">My projects</a></summary>
+      <details open class="tree sub"><summary><a href="project.html" class="navproj" aria-current="page">SFWRTECH 3RQ3</a></summary>
+        <a href="index.html#goal" class="navgoal">Requirement types</a>
+        <span class="navgoal off" id="nav-goalb" hidden>Usability requirement</span>
+      </details>
+      <details class="tree sub"><summary><span class="navproj">SFWRTECH 4MA3</span></summary><span class="navgoal off">Vectors</span></details>
+      <details class="tree sub"><summary><span class="navproj">SFWRTECH 4NN3</span></summary><span class="navgoal off">Training a network</span></details>
+    </details>
+  </nav></div></header>
+<main id="app"><section class="stage wide">
+<nav class="crumb"><a href="index.html#home">My projects</a><span>›</span><strong>SFWRTECH 3RQ3</strong></nav>
+<div class="setup wide"><span id="after"></span>
+<div class="sechead"><h1>SFWRTECH 3RQ3</h1>
+<details class="menu"><summary aria-label="More actions for this project">⋯</summary><div class="items"><a class="dis" aria-disabled="true">Rename project</a><a class="del dis" aria-disabled="true">Delete project</a></div></details></div>
+<p class="lead">Only you can see this project.</p>
+
+<div class="sechead"><span class="lab">Learning goals</span><a class="btn" tabindex="-1" href="goals.html" id="add-goal"><button class="small">+ Add goal</button></a></div>
+<div class="box free" style="margin-bottom:26px">
+<div class="grow"><div class="main"><span class="gn">Requirement types</span><p class="gt">Classify software requirements and explain your choices.</p>
+<div class="sub2"><span class="kind">Tell ideas apart</span><span id="goal-status">Last quiz: 3 of 4 correct</span><span class="gapchip" id="goal-gap">Gap: Functional or system performance?</span></div></div>
+<a class="btn" tabindex="-1" href="index.html#goal"><button class="small">Open</button></a>
+<details class="menu"><summary aria-label="More actions for this goal">⋯</summary><div class="items"><a href="index.html#history">Results history</a><a class="dis" aria-disabled="true">Edit goal</a><a class="del dis" aria-disabled="true">Delete goal</a></div></details></div>
+<div class="grow" data-if="two" hidden><div class="main"><span class="gn">Usability requirement</span><p class="gt">Write a usability requirement that can be measured.</p>
+<div class="sub2"><span class="kind">Start a task</span><span class="statechip">Not started</span></div></div>
+<button class="small" disabled>Open</button>
+<details class="menu"><summary aria-label="More actions for this goal">⋯</summary><div class="items"><a class="dis" aria-disabled="true">Edit goal</a><a class="del dis" aria-disabled="true">Delete goal</a></div></details></div>
+</div>
+
+<div class="sechead"><span class="lab">Files</span><a class="btn" tabindex="-1" href="addfiles.html" id="add-files"><button class="small">+ Add files</button></a></div>
+<div class="box free">
+<div class="grow slim"><div class="main"><span class="fn">Week 1 · Functional vs. Non-functional Requirements</span><span class="fm">14 slides</span></div>
+<details class="menu"><summary aria-label="More actions for this file">⋯</summary><div class="items"><a href="source.html">Open</a><a class="dis" aria-disabled="true">Replace file</a><a class="del dis" aria-disabled="true">Delete file</a></div></details></div>
+<div class="grow slim"><div class="main"><span class="fn">Week 2 · Usability Requirements</span><span class="fm">26 slides</span></div>
+<details class="menu"><summary aria-label="More actions for this file">⋯</summary><div class="items"><a class="dis" aria-disabled="true">Open</a><a class="dis" aria-disabled="true">Replace file</a><a class="del dis" aria-disabled="true">Delete file</a></div></details></div>
+<div class="grow slim" data-if="file" hidden><div class="main"><span class="fn">Assignment 1 brief</span><span class="errchip">Could not be read</span></div>
+<button class="small" disabled>Replace file</button>
+<details class="menu"><summary aria-label="More actions for this file">⋯</summary><div class="items"><a class="dis" aria-disabled="true">Try again</a><a class="del dis" aria-disabled="true">Delete file</a></div></details></div>
+</div></div>
+</section></main>
+<script src="pages.js"></script>
+<script>
+// The Project screen shows what the session has recorded: the third file once it was added, the second
+// learning goal once it was accepted, and for the first goal the same status and gap the app shows.
+(function () {
+  var EE = window.EEPage;
+  if (location.hash === "#after") EE.set("ee-goalb");
+  else if (EE.two()) { location.replace("project.html#after"); }
+  function link(id, href, off) {
+    var a = document.getElementById(id); if (!a) return;
+    if (off) a.removeAttribute("href"); else a.setAttribute("href", href);
+    a.querySelector("button").disabled = off;
+  }
+  function sync() {
+    link("add-goal", "goals.html", EE.two());     // nothing more to suggest once the suggested goal is in the project
+    link("add-files", "addfiles.html", EE.file()); // the sample has one file to add
+    EE.sync();
+  }
+  try {
+    var s = EE.sum;
+    if (s) {
+      document.getElementById("goal-status").textContent = s.status;
+      var g = document.getElementById("goal-gap"); if (s.gap) g.textContent = "Gap: " + s.gap; else g.remove();
+    }
+  } catch (e) {}
+  sync(); window.addEventListener("hashchange", sync);
+  // Menus: one open at a time; a click elsewhere or the Escape key closes them.
+  var menus = document.querySelectorAll("details.menu");
+  menus.forEach(function (m) { m.addEventListener("toggle", function () { if (m.open) menus.forEach(function (o) { if (o !== m) o.open = false; }); }); });
+  document.addEventListener("click", function (ev) { menus.forEach(function (m) { if (!m.contains(ev.target)) m.open = false; }); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector("summary").focus(); } }); });
+})();
+</script>
+</body></html>
