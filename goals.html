@@ -13,13 +13,38 @@
   </nav></div></header>
 <main id="app"><section class="stage wide">
 <nav class="crumb"><a href="index.html#home">My projects</a><span>›</span><a href="project.html">SFWRTECH 3RQ3</a><span>›</span><strong>Learning goals found</strong></nav>
-<div class="setup wide"><h1>Learning goals found in your files</h1><p class="lead"><span data-if="nottwo">One learning goal is already in this project. One more is suggested.</span><span data-if="two" hidden>Two learning goals are in this project.</span><span data-if="file" hidden> One needs a file that could not be read.</span></p>
+<div class="setup wide">
+<h1>Learning goals found in your files</h1>
+<p class="lead"><span data-if="nottwo">Choose one learning goal to add to this project.</span><span data-if="two" hidden>The suggested learning goal is now in this project.</span></p>
+
+<span class="lab">In this project</span>
 <div class="box free">
-<div class="grow"><div class="main"><p class="gt">Classify software requirements and explain your choices.</p><div class="sub2"><span class="kind">Tell ideas apart</span><span class="statechip">In this project</span><span>3 ideas · Week 1 and Week 2</span></div></div><a class="btn" tabindex="-1" href="index.html#goal"><button class="small">Open</button></a></div>
-<div class="grow"><div class="main"><p class="gt">Write a usability requirement that can be measured.</p><div class="sub2"><span class="kind">Start a task</span><span class="clear" data-if="nottwo">Suggested</span><span class="statechip" data-if="two" hidden>In this project</span><span>1 idea · Week 2</span></div></div><a class="btn" tabindex="-1" href="proposed.html" data-if="nottwo"><button class="primary small">View goal</button></a><button class="small" data-if="two" hidden disabled>Open</button></div>
-<div class="grow" data-if="file" hidden><div class="main"><p class="gt">Say what Assignment 1 requires, what is optional and what is outside it.</p><div class="sub2"><span class="kind">Understand a brief</span><span class="errchip">Needs a file that could not be read</span></div></div><button class="small" disabled>View goal</button></div>
+<div class="grow"><div class="main"><p class="gt">Classify software requirements and explain your choices.</p><div class="sub2"><span class="kind">Tell ideas apart</span><span>3 ideas · Week 1 and Week 2</span></div></div><a class="btn" tabindex="-1" href="index.html#goal"><button class="small">Open</button></a></div>
+<div class="grow" data-if="two" hidden><div class="main"><p class="gt">Write a usability requirement that can be measured.</p><div class="sub2"><span class="kind">Start a task</span><span>1 idea · Week 2</span></div></div><button class="small" disabled>Open</button></div>
 </div>
+
+<fieldset class="choices goalpick">
+<legend class="lab">Which learning goal do you want to add?</legend>
+<label data-if="nottwo"><input type="radio" name="goal" value="suggested"><span class="ct"><span class="gt">Write a usability requirement that can be measured.</span><span class="sub2"><span class="kind">Start a task</span><span class="clear">Suggested</span><span>1 idea · Week 2</span></span></span></label>
+<label class="off" data-if="file" hidden><input type="radio" name="goal" value="brief" disabled><span class="ct"><span class="gt">Say what Assignment 1 requires, what is optional and what is outside it.</span><span class="sub2"><span class="kind">Understand a brief</span><span class="errchip">Needs a file that could not be read</span></span></span></label>
+<label class="off"><input type="radio" name="goal" value="own" disabled><span class="ct"><span class="gt">Write my own learning goal</span></span></label>
+</fieldset>
+<p class="morelink"><button class="link" disabled>Suggest more learning goals</button></p>
+
 <p class="note2">The type of goal decides the form of the quiz. Tell ideas apart: classify an example and choose a reason. Start a task: put the first steps in order. Understand a brief: sort each part into required, optional and outside.</p>
-<div class="actions"><a class="btn" tabindex="-1" href="project.html"><button class="quiet">Back to project</button></a></div></div>
+<div class="actions"><a class="btn" tabindex="-1" id="go"><button class="primary" disabled>Continue</button></a><a class="btn" tabindex="-1" href="project.html"><button class="quiet">Back to project</button></a></div>
+</div>
 </section></main><script src="pages.js"></script>
+<script>
+// Continue is available once a learning goal is selected. It opens that goal, so the student can decide what it includes.
+(function () {
+  var go = document.getElementById("go"), btn = go.querySelector("button");
+  function sync() {
+    var on = !!document.querySelector('input[name="goal"]:checked:not(:disabled)') && !window.EEPage.two();
+    btn.disabled = !on; if (on) go.setAttribute("href", "proposed.html"); else go.removeAttribute("href");
+  }
+  document.querySelectorAll('input[name="goal"]').forEach(function (r) { r.addEventListener("change", sync); });
+  window.addEventListener("pageshow", sync); sync();
+})();
+</script>
 </body></html>

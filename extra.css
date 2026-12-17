@@ -240,3 +240,17 @@ details.menu .items a.dis,details.menu .items a.dis:hover{opacity:.5;cursor:not-
 .rowline .acts button{margin-left:6px}
 /* The upright map uses the compact boxes of the map beside a review, at every page width above a phone */
 @media (min-width:501px){.cmap.live.tall .node button,.workspace.split .cmap.live.tall .node button{font-size:.76rem;padding:5px 9px}.cmap.live.tall .edge,.workspace.split .cmap.live.tall .edge{width:24px;height:24px;font-size:.58rem}.cmap.live.tall .glabel,.workspace.split .cmap.live.tall .glabel{font-size:.62rem;padding:4px 9px}}
+
+/* Learning goals found: one goal is chosen from a list */
+fieldset.goalpick{border:0;padding:0;margin:22px 0 0;min-width:0}
+fieldset.goalpick legend{padding:0;margin:0 0 6px;text-align:left;width:auto}
+fieldset.goalpick label{align-items:flex-start;padding:14px 16px}
+fieldset.goalpick label input{margin-top:3px}
+fieldset.goalpick .ct{display:block}
+fieldset.goalpick label,fieldset.goalpick label:has(input:checked){font-weight:400}
+fieldset.goalpick .gt{display:block;margin:0;font-family:var(--serif);font-size:1.08rem}
+fieldset.goalpick .sub2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif);font-size:.78rem;color:var(--muted)}
+fieldset.goalpick .sub2 .kind{margin:0}
+fieldset.goalpick label.off,fieldset.goalpick label.off:hover{opacity:.55;cursor:not-allowed;border-color:var(--line)}
+.morelink{margin:6px 0 0}
+.setup > .lab{margin-top:18px}

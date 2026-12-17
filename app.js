@@ -263,7 +263,7 @@ function projectHref() { return state.goalB ? "project.html#after" : "project.ht
 // The suggestion follows the state of the learning goal; the student can always pick the other one.
 function suggestLevel() {
   const r = (state.last && state.last.result) || preparedAttempt().result;
-  if (r.metCount < 4) return { level: "guided", why: `Guided questions are suggested because your last ${r.guided ? "guided round" : "quiz"} found a gap.` };
+  if (r.metCount < 4) return { level: "guided", why: `Guided questions are suggested because you got one or more answers wrong on your last ${r.guided ? "guided round" : "quiz"}.` };
   if (goalComplete()) return { level: "none", why: "This learning goal is complete. You can quiz again at any time." };
   if (r.support) return { level: "quiz", why: "All four answers were correct with help. The quiz is suggested, to show this without help." };
   return { level: "quiz", why: "One of two quizzes is correct without help. Take the other quiz to complete this learning goal." };
