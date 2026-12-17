@@ -254,3 +254,8 @@ fieldset.goalpick .sub2 .kind{margin:0}
 fieldset.goalpick label.off,fieldset.goalpick label.off:hover{opacity:.55;cursor:not-allowed;border-color:var(--line)}
 .morelink{margin:6px 0 0}
 .setup > .lab{margin-top:18px}
+
+/* project tile heading: the name stays on one line; the counts move under it when the tile is narrow */
+.proj{flex-wrap:wrap;gap:0 10px}
+.proj strong{white-space:nowrap}
+.goal .proj span{margin-left:0}

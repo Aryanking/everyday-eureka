@@ -12,7 +12,7 @@ const CONTENT = {
     title: "Classify software requirements and explain your choices.",
     course: "SFWRTECH 3RQ3",
     lead: "Tell three kinds of requirement apart, and say why.",
-    fits: "This goal asks you to tell three kinds of requirement apart. Across the two quizzes you classify all three. The comparison below prepares you for a quiz. The result names any answer that was incorrect. The review it recommends addresses that gap.",
+    fits: "This learning goal asks you to tell three kinds of requirement apart. Across the two quizzes you classify all three. The comparison below prepares you for a quiz. The result names any answer that was incorrect. The review it recommends addresses that gap.",
     scopeLine: { includes: "classifying each requirement and choosing a reason", excludes: "implementing the software" },
     scopeDetail: "Includes: classifying each requirement and choosing a supporting reason. Optional: writing your own requirements. Does not include: implementing the software."
   },
@@ -192,7 +192,7 @@ function recommendation(res, unusedSetExists, content) {
   if (!hinted.length) {
     // support was the review, not a hint: no example is singled out, so no review is implied
     return { kind: "exhausted", target: null, first: null, others: [],
-      text: "No new quizzes are left. All four answers were correct with the review open. Review any concept on the map, or stop here." };
+      text: "No new quizzes are left. All four answers were correct with the review open. Review any concept on the concept map, or stop here." };
   }
   const exId = hinted[0];
   const c0 = res.criteria.find(c => c.exId === exId);
@@ -359,11 +359,11 @@ function viewGoals() {
   return shell(`
   <div class="apphead"><h1 class="apptitle">My projects</h1><a class="newproj" href="new.html">+ New project</a></div>
   <div class="goals">
-    ${tile("SFWRTECH 3RQ3", `${fileAdded() ? 3 : 2} files · ${two ? "2 goals" : "1 goal"}`,
+    ${tile("SFWRTECH 3RQ3", `${fileAdded() ? 3 : 2} files · ${two ? "2 learning goals" : "1 learning goal"}`,
       row("Requirement types", CONTENT.goal.title, `${segs}<span>${st}</span>`, 'data-act="map"')
       + (two ? row("Usability requirement", "Write a usability requirement that can be measured.", notStarted) : ""), projectHref())}
-    ${tile("SFWRTECH 4MA3", "6 files · 1 goal", row("Vectors", "Explain what a dot product computes.", notStarted))}
-    ${tile("SFWRTECH 4NN3", "3 files · 1 goal", row("Training a network", "Describe how a network learns from its errors.", notStarted))}
+    ${tile("SFWRTECH 4MA3", "6 files · 1 learning goal", row("Vectors", "Explain what a dot product computes.", notStarted))}
+    ${tile("SFWRTECH 4NN3", "3 files · 1 learning goal", row("Training a network", "Describe how a network learns from its errors.", notStarted))}
   </div>`, true, true);
 }
 
@@ -455,7 +455,7 @@ function mapBlock(selected, openCompare, collapsed, panelShown) {
     <div class="g3" data-graph data-selected="${panelShown && selected ? selected : ""}" data-open="${panelShown ? openCompare : ""}"></div>
     <span class="grp-label">Non-functional</span>
     <span class="glabel n-goal">Requirement types</span><span class="glabel n-nonfunctional">Non-functional</span>
-    <span class="dimswitch" role="group" aria-label="Map view"><button type="button" data-dim="2d">2D</button><button type="button" data-dim="3d">3D</button></span>
+    <span class="dimswitch" role="group" aria-label="Concept map view"><button type="button" data-dim="2d">2D</button><button type="button" data-dim="3d">3D</button></span>
     ${node("functional")}${node("performance")}${node("usability")}
     ${edge("FvP")}${edge("FvU")}${edge("PvU")}
   </div>`;
@@ -468,7 +468,7 @@ function treeBlock(selected, openCompare, collapsed, reviewFlagNote, focus, who,
   if (collapsed) {
     return `<div class="workspace">${mapBlock(selected, openCompare, true, false)}</div><p class="center"><button data-act="openReview">Show the review</button></p><p class="status small center">${reviewFlagNote}</p>`;
   }
-  if (!open) return `<div class="workspace">${mapBlock(selected, openCompare, false, false)}</div><p class="status small center map-hint">Select a box to see what it means, or a <strong>vs</strong> to compare two.<span class="hint3d"> Drag to turn the map.</span></p>`;
+  if (!open) return `<div class="workspace">${mapBlock(selected, openCompare, false, false)}</div><p class="status small center map-hint">Select a box to see what it means, or a <strong>vs</strong> to compare two.<span class="hint3d"> Drag to turn the concept map.</span></p>`;
   const cmp = CONTENT.compares[openCompare];
   const defOnly = !!focus;   // a definition review: the requirement and the definition, with no comparison beside them
   const inPair = defOnly || cmp.left.cat === selected || cmp.right.cat === selected;
@@ -530,7 +530,7 @@ function viewMap() {
     </details>
   </div>
   <h2 id="review-heading" class="center">Concept map</h2>
-  <p class="status small center map-sub">The ideas this goal covers, and how they relate</p>
+  <p class="status small center map-sub">The ideas in this learning goal, and how they relate</p>
   ${banner}
   ${treeBlock(state.selected, state.openCompare, collapsed, isGuided() ? "A guided round is already marked With help." : "Opening it during a quiz counts as help on this quiz.", collapsed ? null : state.reviewFocus, "Your", open)}`, true, true);
 }
@@ -569,7 +569,7 @@ function viewCheck() {
   ${fb ? `<div class="feedback ${fb.ok ? "ok" : "no"}" id="feedback" role="status" tabindex="-1">${chip(fb.ok)}<p>${esc(fb.text)}</p></div>` : ""}
   ${!guided && a.hints[e.id] ? `<div class="hint"><strong>Hint.</strong> ${esc(CONTENT.hint)}</div>` : ""}
   <div class="actionbar">
-    <div class="left">${st > 0 ? `<button class="quiet" data-act="prev">Back</button>` : `<button class="quiet" data-act="backToMap">Back to goal</button>`}</div>
+    <div class="left">${st > 0 ? `<button class="quiet" data-act="prev">Back</button>` : `<button class="quiet" data-act="backToMap">Back to learning goal</button>`}</div>
     <div class="right">${guided && !checked ? `<button class="primary big" data-act="checkAnswer">Check answer</button>` : (last ? `<button class="primary big" data-act="submit">${guided ? "See result" : "Submit answers"}</button>` : `<button class="primary big" data-act="next">Continue</button>`)}</div>
   </div>
   ${guided || a.hints[e.id] ? "" : `<p class="center hint-link"><button class="link quiet" data-act="hint" data-ex="${e.id}">Show a hint</button> <span class="small status">(a hint counts as help on this quiz)</span></p>`}
@@ -623,10 +623,10 @@ function resultView(att, opts) {
   }
   const allRight = !prepared && r.metCount === 4;
   const left = unusedSets().length > 0;
-  const backGoal = `<button class="quiet" data-act="backToMap">Back to goal</button>${switchGoal()}`;
+  const backGoal = `<button class="quiet" data-act="backToMap">Back to learning goal</button>${switchGoal()}`;
   const done = goalComplete(), doneNote = "This learning goal is complete. You can quiz again at any time.";
   let others;
-  if (!allRight) others = prepared ? `<p class="row center-row"><button class="quiet" data-act="map">Back to goal</button></p>` : `<p class="row center-row">${backGoal}</p>`;
+  if (!allRight) others = prepared ? `<p class="row center-row"><button class="quiet" data-act="map">Back to learning goal</button></p>` : `<p class="row center-row">${backGoal}</p>`;
   else if (r.guided) others = `<p class="row center-row">${startBtn("primary", quizLabel())} ${backGoal}</p>
        <p class="center small status stop-note">${done ? doneNote : "To show this without help, take the quiz."}</p>`;
   else if (r.support) others = `<p class="row center-row"><button class="primary" data-nav="goals">Back to My projects</button> ${startBtn("quiet", "Quiz again")}${switchGoal()}</p>
@@ -693,9 +693,9 @@ function viewHistory() {
     return `<tr><td>${n + 1}</td><td>${esc(x.prepared ? when(earlierDate()) : when(x.a.at))}</td><td>${x.a.guided ? "Guided questions" : "Quiz"}</td><td><strong>${r.metCount} of 4</strong></td><td>${h ? `<span class="statechip">${h}</span>` : "No"}</td><td>${first ? `<span class="gapchip">${esc(targetName(reviewTarget(first)))}</span>` : "None"}</td><td>${open}</td></tr>`;
   }).join("");
   return `<nav class="crumb" aria-label="Where you are"><a href="#" data-nav="goals">My projects</a><span aria-hidden="true">›</span><a href="${projectHref()}">${esc(CONTENT.goal.course)}</a><span aria-hidden="true">›</span><a href="#" data-nav="map">Requirement types</a><span aria-hidden="true">›</span><strong>Results history</strong></nav>
-  <div class="setup wide"><h1 tabindex="-1">Results history</h1><p class="lead">Every quiz and guided round you have taken for this goal, oldest first.</p>
+  <div class="setup wide"><h1 tabindex="-1">Results history</h1><p class="lead">Every quiz and guided round you have taken for this learning goal, oldest first.</p>
   <div class="histwrap"><table class="hist"><thead><tr><th>No.</th><th>Date</th><th>Round</th><th>Result</th><th>Help used</th><th>Gap named</th><th><span class="visually-hidden">Open</span></th></tr></thead><tbody>${body}</tbody></table></div>
-  <div class="actions"><button class="quiet" data-nav="map">Back to goal</button></div></div>`;
+  <div class="actions"><button class="quiet" data-nav="map">Back to learning goal</button></div></div>`;
 }
 
 function viewPreparedMap() {
@@ -708,7 +708,7 @@ function viewPreparedMap() {
   <div class="banner" role="status" id="review-banner" tabindex="-1"><strong>${state.last ? "From this earlier result:" : "From your last quiz:"}</strong> For Requirement 1, your reason was correct. The type should be system performance because the requirement limits response time. You chose Functional. <button class="link" data-act="prepared">Back to the result</button></div>
   <h1 class="center small-h1">${esc(CONTENT.compares[cmp].name)}</h1>
   ${treeBlock(sel, cmp, false, "", pr.focus || null, "Your")}
-  <p class="row center-row review-actions">${checkAction("primary")} <button class="quiet" data-act="map">Back to goal</button></p>
+  <p class="row center-row review-actions">${checkAction("primary")} <button class="quiet" data-act="map">Back to learning goal</button></p>
   ${inProgress() ? `<p class="center small status">${isGuided() ? "A guided round is already marked With help." : "Opening this review during a quiz counts as help on that quiz."}</p>` : ""}`, false, true);
 }
 
