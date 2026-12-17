@@ -530,7 +530,7 @@ function viewMap() {
     </details>
   </div>
   <h2 id="review-heading" class="center">Concept map</h2>
-  <p class="status small center map-sub">The ideas in this learning goal, and how they relate</p>
+  <p class="status small center map-sub">The concepts in this learning goal, and how they relate</p>
   ${banner}
   ${treeBlock(state.selected, state.openCompare, collapsed, isGuided() ? "A guided round is already marked With help." : "Opening it during a quiz counts as help on this quiz.", collapsed ? null : state.reviewFocus, "Your", open)}`, true, true);
 }
